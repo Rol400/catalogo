@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catálogo de Hogar</title>
+<meta name="description" content="Productos nuevos para cocina, limpieza y hogar · piezas limitadas">
+<meta property="og:title" content="Catálogo de Hogar"><meta property="og:description" content="Productos nuevos para cocina, limpieza y hogar · piezas limitadas">
+<meta name="theme-color" content="#14532d">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--tx:#1c1917;--mut:#6b6560;--line:#e7e4df;--acc:#14532d;--acc2:#16a34a;--sale:#b91c1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+header{background:var(--acc);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 18px}
+header .in,main,.tools .in{max-width:1100px;margin:0 auto}
+h1{margin:0;font-size:24px;letter-spacing:-.01em}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.tools .in{display:flex;gap:8px}
+#q{flex:1;min-width:0;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#orden{font-size:15px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--tx)}
+.info{max-width:1100px;margin:10px auto 0;padding:0 16px;font-size:13px;color:var(--mut)}
+main{padding:10px 16px calc(30px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){main{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:960px){main{grid-template-columns:repeat(4,1fr)}}
+.c{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;font:inherit;color:inherit}
+.c .ph{position:relative;aspect-ratio:1/1;background:#fff}
+.c img{width:100%;height:100%;object-fit:contain;display:block}
+.c .ph.real img{object-fit:cover}
+.tag{position:absolute;left:8px;top:8px;background:#1c1917;color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
+.tag.of{background:var(--sale)}
+.c .b{padding:9px 10px 11px;display:flex;flex-direction:column;gap:3px;flex:1}
+.c .n{font-size:14px;line-height:1.25;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c .id{font-size:11px;color:var(--mut)}
+.pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.pr b{font-size:19px;color:var(--acc)}
+.pr s{font-size:12px;color:var(--mut)}
+.c.ago{opacity:.55}
+.vacio{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+dialog{border:0;padding:0;border-radius:18px;width:min(560px,100vw - 20px);max-height:calc(100dvh - 20px);background:#fff;color:var(--tx)}
+dialog::backdrop{background:#000a}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff}
+.gal img{flex:none;width:100%;aspect-ratio:1/1;object-fit:contain;scroll-snap-align:center;background:#fff}
+.dots{text-align:center;font-size:12px;color:var(--mut);padding:6px 0 0}
+.det{padding:12px 16px 16px}
+.det h2{margin:0 0 4px;font-size:20px;line-height:1.25}
+.det .pr b{font-size:26px}
+.det .pr s{font-size:15px}
+.det .ah{display:inline-block;background:#fee2e2;color:var(--sale);font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:var(--acc2);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:14px;border-radius:12px}
+.nota{font-size:12px;color:var(--mut);margin-top:10px}
+.x{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:18px;cursor:pointer;z-index:2}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:0 16px 30px}
+</style></head><body>
+<header><div class="in"><h1>Catálogo de Hogar</h1><p>Productos nuevos para cocina, limpieza y hogar · piezas limitadas</p></div></header>
+<div class="tools"><div class="in">
+  <input id="q" type="search" placeholder="🔎 Buscar producto o código" autocomplete="off">
+  <select id="orden" aria-label="Ordenar">
+    <option value="new">Recientes</option><option value="lo">Menor precio</option><option value="hi">Mayor precio</option><option value="az">A → Z</option>
+  </select>
+</div></div>
+<div class="info" id="info"></div>
+<main id="grid"></main>
+<footer>Productos nuevos de nuestro inventario, piezas limitadas. Vendedor independiente: no somos tienda oficial ni estamos afiliados a ninguna marca; las marcas e imágenes de producto pertenecen a sus dueños.<br>Actualizado 29/11/2026 00:17</footer>
+<dialog id="dlg"><div style="position:relative"><button class="x" onclick="dlg.close()" aria-label="Cerrar">✕</button><div id="det"></div></div></dialog>
+<script>
+"use strict";
+const P=[{"id":"21423","n":"RENOVA JUNTAS","p":60.0,"r":0,"q":1,"f":["21423_web.jpg","21423_01.jpg"],"w":true},{"id":"18805","n":"DISPENSA JABON PRO","p":150.0,"r":0,"q":1,"f":["18805_web.jpg","18805_01.jpg"],"w":true},{"id":"24132","n":"COLOR KLIN","p":120.0,"r":0,"q":1,"f":["24132_web.jpg","24132_01.jpg"],"w":true},{"id":"26529","n":"Mini Batidor Pro","p":75.0,"r":0,"q":1,"f":["26529_web.jpg","26529_01.jpg"],"w":true},{"id":"20027","n":"PORTA BEBIDA TERMAX","p":215.0,"r":0,"q":1,"f":["20027_web.jpg","20027_01.jpg"],"w":true},{"id":"26161","n":"Ropa Fix","p":210.0,"r":0,"q":1,"f":["26161_web.jpg","26161_01.jpg"],"w":true},{"id":"22000","n":"DISPENSA CONDIMENTOS","p":70.0,"r":0,"q":5,"f":["22000_web.jpg","22000_01.jpg"],"w":true},{"id":"26154","n":"Better Klin Tabs","p":60.0,"r":0,"q":3,"f":["26154_web.jpg","26154_01.jpg"],"w":true},{"id":"21540","n":"MULTI PELADOR CHEF","p":50.0,"r":0,"q":1,"f":["21540_web.jpg","21540_01.jpg"],"w":true},{"id":"25132","n":"Better Klin Tabs","p":75.0,"r":0,"q":1,"f":["25132_web.jpg","25132_01.jpg"],"w":true},{"id":"26260","n":"Spray Aromático","p":75.0,"r":0,"q":2,"f":["26260_web.jpg","26260_01.jpg"],"w":true},{"id":"25000","n":"GURMY QUESADILLA CONMIGO","p":50.0,"r":0,"q":2,"f":["25000_web.jpg","25000_01.jpg"],"w":true},{"id":"22359","n":"SET MODULAR","p":110.0,"r":0,"q":1,"f":["22359_web.jpg","22359_01.jpg"],"w":true},{"id":"26783","n":"PROTECTI ALIMENTOS MAX","p":85.0,"r":0,"q":2,"f":["26783_web.jpg","26783_01.jpg"],"w":true},{"id":"25050","n":"Dispensa Clip","p":70.0,"r":0,"q":1,"f":["25050_web.jpg","25050_01.jpg"],"w":true},{"id":"26210","n":"FACIAL KLON","p":250.0,"r":0,"q":1,"f":["26210_web.jpg","26210_01.jpg"],"w":true},{"id":"80140","n":"Fibra de Acero Inoxidable","p":60.0,"r":0,"q":1,"f":["80140_web.jpg","80140_01.jpg"],"w":true},{"id":"25327","n":"ORGANI JOYAS 4","p":110.0,"r":0,"q":1,"f":["25327_web.jpg","25327_01.jpg"],"w":true},{"id":"26010","n":"Set Bolzips","p":95.0,"r":0,"q":1,"f":["26010_web.jpg","26010_01.jpg"],"w":true},{"id":"26323","n":"GIRA ORGANI COSMETICS","p":95.0,"r":0,"q":1,"f":["26323_web.jpg","26323_01.jpg"],"w":true},{"id":"25726","n":"Multi Organizador Black","p":50.0,"r":0,"q":1,"f":["25726_web.jpg","25726_01.jpg"],"w":true},{"id":"21525","n":"MARCIANITOS POP","p":110.0,"r":0,"q":1,"f":["21525_web.jpg","21525_01.jpg"],"w":true},{"id":"19710","n":"LUZ NOCHE","p":65.0,"r":0,"q":1,"f":["19710_web.jpg","19710_01.jpg"],"w":true},{"id":"25403","n":"Tapete Habitat","p":170.0,"r":0,"q":1,"f":["25403_web.jpg","25403_01.jpg"],"w":true},{"id":"26084","n":"Base Postrera Slim","p":235.0,"r":0,"q":1,"f":["26084_web.jpg","26084_01.jpg"],"w":true},{"id":"26620","n":"LUMI CEMPASUCHIL COLORS","p":170.0,"r":0,"q":1,"f":["26620_web.jpg","26620_01.jpg"],"w":true},{"id":"23178","n":"Cloritas","p":50.0,"r":0,"q":1,"f":["23178_web.jpg","23178_01.jpg"],"w":true},{"id":"12512","n":"PELADOR JUMBO","p":60.0,"r":0,"q":1,"f":["12512_web.jpg","12512_01.jpg"],"w":true},{"id":"22253","n":"Brazo limpia facil","p":75.0,"r":0,"q":1,"f":["22253_web.jpg","22253_01.jpg"],"w":true},{"id":"26304","n":"JOYERO ESTILO","p":75.0,"r":0,"q":1,"f":["26304_web.jpg","26304_01.jpg"],"w":true},{"id":"26716","n":"MULTI ORGANIZADOR B","p":50.0,"r":0,"q":2,"f":["26716_web.jpg","26716_01.jpg"],"w":true},{"id":"26538","n":"PRACTI MOLI DUO","p":120.0,"r":0,"q":1,"f":["26538_web.jpg","26538_01.jpg"],"w":true},{"id":"26121","n":"Better klin Tabs","p":45.0,"r":0,"q":1,"f":["26121_web.jpg","26121_01.jpg"],"w":true},{"id":"70312","n":"ANILLOS EN ORDEN","p":125.0,"r":0,"q":1,"f":["70312_01.jpg"],"w":false},{"id":"24404","n":"Tapita Lavabo","p":30.0,"r":0,"q":3,"f":["24404_web.jpg","24404_01.jpg"],"w":true},{"id":"26062","n":"Gurmy doble sandwichera azul","p":100.0,"r":0,"q":2,"f":["26062_web.jpg","26062_01.jpg"],"w":true},{"id":"23432","n":"Protecti Desagüe Max","p":30.0,"r":0,"q":6,"f":["23432_web.jpg","23432_01.jpg"],"w":true},{"id":"26514","n":"MULTI RALLADOR PRO","p":160.0,"r":0,"q":1,"f":["26514_web.jpg","26514_01.jpg"],"w":true},{"id":"26504","n":"Fácil Micheladas","p":75.0,"r":0,"q":1,"f":["26504_web.jpg","26504_01.jpg"],"w":true},{"id":"26802","n":"Condimentos lux","p":85.0,"r":0,"q":2,"f":["26802_web.jpg","26802_01.jpg"],"w":true},{"id":"11515","n":"COMAL ANTIADHERENTE","p":215.0,"r":0,"q":2,"f":["11515_web.jpg","11515_01.jpg"],"w":true},{"id":"21723","n":"Tulipán Solar","p":95.0,"r":0,"q":1,"f":["21723_web.jpg","21723_01.jpg"],"w":true},{"id":"25801","n":"MAXI HUEVERA TRANSLUCENT","p":150.0,"r":0,"q":1,"f":["25801_web.jpg","25801_01.jpg"],"w":true},{"id":"24843","n":"ECO PUSH DUO","p":150.0,"r":0,"q":1,"f":["24843_web.jpg","24843_01.jpg"],"w":true},{"id":"26531","n":"Tapa Micro Pro","p":65.0,"r":0,"q":1,"f":["26531_web.jpg","26531_01.jpg"],"w":true},{"id":"25808","n":"PORTA ROLLO GRANITO","p":110.0,"r":0,"q":1,"f":["25808_web.jpg","25808_01.jpg"],"w":true},{"id":"23186","n":"Jalador Extensible","p":100.0,"r":0,"q":1,"f":["23186_web.jpg","23186_01.jpg"],"w":true},{"id":"26539","n":"BETTER CREPAS DUO","p":1165.0,"r":0,"q":1,"f":["26539_web.jpg","26539_01.jpg"],"w":true},{"id":"23144","n":"Quita polvo Flex","p":150.0,"r":0,"q":1,"f":["23144_web.jpg","23144_01.jpg"],"w":true},{"id":"12733","n":"Mosquitero Magnética","p":200.0,"r":0,"q":2,"f":["12733_web.jpg","12733_01.jpg"],"w":true}], WA="", TIENDA="Cat\u00e1logo de Hogar";
+const $=i=>document.getElementById(i);
+const m=n=>'$'+n.toLocaleString('es-MX',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function precio(p,box){const d=el('div','pr');d.append(el('b',null,m(p.p)));if(p.r)d.append(el('s',null,m(p.r)));box.append(d);}
+function pintar(){
+  const q=norm($('q').value.trim()),o=$('orden').value;
+  let a=P.filter(p=>!q||norm(p.n+' '+p.id).includes(q));
+  if(o==='lo')a=a.slice().sort((x,y)=>x.p-y.p);
+  if(o==='hi')a=a.slice().sort((x,y)=>y.p-x.p);
+  if(o==='az')a=a.slice().sort((x,y)=>x.n.localeCompare(y.n,'es'));
+  a=a.filter(p=>p.q>0).concat(a.filter(p=>p.q<=0));
+  const g=$('grid');g.innerHTML='';
+  $('info').textContent=a.length+' producto'+(a.length===1?'':'s')+(q?' encontrados':' disponibles');
+  if(!a.length){g.append(el('div','vacio','No encontramos ese producto.'));return;}
+  a.forEach(p=>{
+    const c=el('button','c'+(p.q<=0?' ago':''));c.type='button';
+    const ph=el('div','ph'+(p.w?'':' real'));
+    if(p.f.length){const im=el('img');im.loading='lazy';im.alt=p.n;im.src='img/'+p.f[0];ph.append(im);}
+    if(p.q<=0)ph.append(el('span','tag','Agotado'));
+    else if(p.q===1)ph.append(el('span','tag','Última pieza'));
+    const b=el('div','b');b.append(el('div','n',p.n),el('div','id','Código '+p.id));precio(p,b);
+    c.append(ph,b);c.onclick=()=>abrir(p);g.append(c);
+  });
+}
+function abrir(p){
+  const d=$('det');d.innerHTML='';
+  const gal=el('div','gal');p.f.forEach(f=>{const im=el('img');im.alt=p.n;im.src='img/'+f;gal.append(im);});
+  d.append(gal);
+  const dots=el('div','dots',p.f.length>1?'Desliza para ver '+p.f.length+' fotos →':'');d.append(dots);
+  gal.onscroll=()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth)+1;dots.textContent='Foto '+i+' de '+p.f.length;};
+  const t=el('div','det');t.append(el('h2',null,p.n),el('div','id','Código '+p.id));
+  precio(p,t);
+  if(p.q<=0)t.append(el('p',null,'Por ahora está agotado.'));
+  else if(p.q>1)t.append(el('div','nota',p.q+' disponibles'));
+  if(WA){const a=el('a','wa','💬 Lo quiero (WhatsApp)');a.target='_blank';a.rel='noopener';
+    a.href='https://wa.me/52'+WA+'?text='+encodeURIComponent('Hola, me interesa: '+p.n+' (código '+p.id+') a '+m(p.p)+'. ¿Sigue disponible?');t.append(a);}
+  if(p.f.length>1)t.append(el('div','nota','Incluye fotos reales del producto que tenemos.'));
+  d.append(t);$('dlg').showModal();gal.scrollLeft=0;
+}
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close();});
+$('q').addEventListener('input',pintar);$('orden').addEventListener('change',pintar);
+pintar();
+</script></body></html>
